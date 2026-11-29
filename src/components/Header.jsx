@@ -13,6 +13,7 @@ const Header = () => {
 
     const handleClickCart = () => {
         if (!user) {
+          alert("Vui lòng đăng nhập trước!");
             navigate("/login");
         } else {
             navigate("/cart");

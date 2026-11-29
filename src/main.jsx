@@ -9,6 +9,7 @@ import Index from "./pages/index.jsx";
 import Cart from "./pages/Cart.jsx";
 import Register from "./pages/Register.jsx";
 import Login from "./pages/Login.jsx";
+import Profile from "./pages/Profile.jsx";
 
 createRoot(document.getElementById("root")).render(
     <Provider store={store}>
@@ -19,6 +20,7 @@ createRoot(document.getElementById("root")).render(
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
+                <Route path="/profile" element={<Profile />} />
 
             </Routes>
         </BrowserRouter>

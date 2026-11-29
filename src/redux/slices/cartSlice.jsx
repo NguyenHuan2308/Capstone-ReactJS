@@ -29,9 +29,13 @@ const cartSlice = createSlice({
             const { id, selectedSize } = action.payload;
             state.cartItems = state.cartItems.filter((item) => !(item.id == id && item.selectedSize == selectedSize));
         },
+        removeOrderedItems: (state, action) => {
+            const orderedKeys = action.payload; 
+            state.cartItems = state.cartItems.filter((item) => !orderedKeys.includes(`${item.id}-${item.selectedSize}`));
+        },
     },
 });
 
-export const { addToCart, updateQuantity, removeFromCart } = cartSlice.actions;
+export const { addToCart, updateQuantity, removeFromCart, removeOrderedItems } = cartSlice.actions;
 
 export default cartSlice.reducer;
