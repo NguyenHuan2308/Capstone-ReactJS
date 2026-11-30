@@ -7,30 +7,24 @@ import Footer from "../components/Footer";
 const Search = () => {
     const navigate = useNavigate();
 
-    // 1. Các state điều khiển tìm kiếm, lọc và phân trang
     const [keyword, setKeyword] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("ALL");
     const [sortOrder, setSortOrder] = useState("default"); // "default" | "desc" | "asc"
     const [currentPage, setCurrentPage] = useState(1);
 
-    // 2. Các state lưu dữ liệu từ API
-    const [categories, setCategories] = useState([]);
     const [searchResults, setSearchResults] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
 
     const itemsPerPage = 9; // 9 sản phẩm/trang (3 hàng x 3 cột đều đẹp)
 
-    // 3. Tải danh sách sản phẩm mặc định và toàn bộ danh mục khi mở trang
     useEffect(() => {
         const fetchInitialData = async () => {
             setIsLoading(true);
             try {
-                const [prodRes, cateRes] = await Promise.all([
+                const [prodRes] = await Promise.all([
                     axios.get("https://apistore.cybersoft.edu.vn/api/Product"),
                     axios.get("https://apistore.cybersoft.edu.vn/api/Product/getAllCategory"),
                 ]);
                 setSearchResults(prodRes.data.content || []);
-                setCategories(cateRes.data.content || []);
             } catch (err) {
                 console.error("Lỗi tải dữ liệu Search:", err);
             } finally {
@@ -41,11 +35,9 @@ const Search = () => {
         fetchInitialData();
     }, []);
 
-    // 4. Tìm kiếm sản phẩm theo từ khóa (GET /api/Product?keyword=...)
     const handleSearch = async (e) => {
         e.preventDefault();
         setIsLoading(true);
-        setSelectedCategory("ALL");
         setCurrentPage(1);
 
         try {
@@ -57,29 +49,6 @@ const Search = () => {
             setSearchResults(res.data.content || []);
         } catch (err) {
             console.error("Lỗi tìm kiếm sản phẩm:", err);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    // 5. Lọc sản phẩm theo Category (GET /api/Product/getProductByCategory?categoryId=...)
-    const handleCategoryChange = async (e) => {
-        const categoryId = e.target.value;
-        setSelectedCategory(categoryId);
-        setKeyword("");
-        setCurrentPage(1);
-        setIsLoading(true);
-
-        try {
-            const url =
-                categoryId === "ALL"
-                    ? "https://apistore.cybersoft.edu.vn/api/Product"
-                    : `https://apistore.cybersoft.edu.vn/api/Product/getProductByCategory?categoryId=${categoryId}`;
-
-            const res = await axios.get(url);
-            setSearchResults(res.data.content || []);
-        } catch (err) {
-            console.error("Lỗi lọc theo danh mục:", err);
         } finally {
             setIsLoading(false);
         }
@@ -162,33 +131,13 @@ const Search = () => {
                                 <option value="asc">ascending</option>
                             </select>
                         </div>
-
-                        {/* Dropdown lọc theo Category */}
-                        <div className="col-12 col-sm-6 col-md-4 col-lg-3">
-                            <label className="form-label text-secondary fw-medium">Category</label>
-                            <select
-                                className="form-select border-0 py-2 px-3"
-                                style={{ backgroundColor: "#e9ecef", cursor: "pointer" }}
-                                value={selectedCategory}
-                                onChange={handleCategoryChange}
-                            >
-                                <option value="ALL">All Categories</option>
-                                {categories.map((cate) => (
-                                    <option key={cate.id} value={cate.id}>
-                                        {cate.category}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
                     </div>
 
                     {/* HIỂN THỊ KẾT QUẢ & PHÂN TRANG */}
                     {isLoading ? (
                         <div className="text-center py-5 fs-5 text-secondary">Đang tìm kiếm...</div>
                     ) : currentProducts.length === 0 ? (
-                        <div className="text-center py-5 fs-5 text-muted">
-                            Không tìm thấy sản phẩm nào phù hợp.
-                        </div>
+                        <div className="text-center py-5 fs-5 text-muted">Không tìm thấy sản phẩm nào phù hợp.</div>
                     ) : (
                         <>
                             <div className="row g-4 g-md-5 mb-4">
@@ -201,11 +150,7 @@ const Search = () => {
                                     >
                                         <div className="card bg-light border-0 shadow-sm h-100">
                                             <div className="position-relative">
-                                                <img
-                                                    src={item.image}
-                                                    className="card-img-top w-100 p-3"
-                                                    alt={item.name}
-                                                />
+                                                <img src={item.image} className="card-img-top w-100 p-3" alt={item.name} />
                                                 <span
                                                     className="position-absolute top-0 end-0 m-3 text-danger fs-4"
                                                     onClick={(e) => e.stopPropagation()}
@@ -217,9 +162,7 @@ const Search = () => {
                                             <div className="card-body d-flex flex-column justify-content-between pt-0">
                                                 <div>
                                                     <h5 className="card-title">{item.name}</h5>
-                                                    <p className="card-text text-muted small">
-                                                        {item.shortDescription}
-                                                    </p>
+                                                    <p className="card-text text-muted small">{item.shortDescription}</p>
                                                 </div>
                                             </div>
 
@@ -231,10 +174,7 @@ const Search = () => {
                                                 >
                                                     Buy now
                                                 </button>
-                                                <div
-                                                    className="w-50 py-2 text-center fs-5 fw-bold"
-                                                    style={{ backgroundColor: "#DEDDDC" }}
-                                                >
+                                                <div className="w-50 py-2 text-center fs-5 fw-bold" style={{ backgroundColor: "#DEDDDC" }}>
                                                     {item.price}$
                                                 </div>
                                             </div>
@@ -248,20 +188,13 @@ const Search = () => {
                                 <nav aria-label="Search pagination" className="d-flex justify-content-center my-5">
                                     <ul className="pagination">
                                         <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-                                            <button
-                                                type="button"
-                                                className="page-link"
-                                                onClick={() => handlePageChange(currentPage - 1)}
-                                            >
+                                            <button type="button" className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
                                                 &laquo;
                                             </button>
                                         </li>
 
                                         {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
-                                            <li
-                                                key={page}
-                                                className={`page-item ${currentPage === page ? "active" : ""}`}
-                                            >
+                                            <li key={page} className={`page-item ${currentPage === page ? "active" : ""}`}>
                                                 <button
                                                     type="button"
                                                     className="page-link"
@@ -278,11 +211,7 @@ const Search = () => {
                                         ))}
 
                                         <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-                                            <button
-                                                type="button"
-                                                className="page-link"
-                                                onClick={() => handlePageChange(currentPage + 1)}
-                                            >
+                                            <button type="button" className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
                                                 &raquo;
                                             </button>
                                         </li>
