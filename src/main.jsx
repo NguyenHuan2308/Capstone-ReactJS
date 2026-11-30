@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import Detail from "./pages/Detail.jsx";
 import { Provider } from "react-redux";
 import { store } from "./redux/store.jsx";
-import Index from "./pages/index.jsx";
+import Index from "./pages/Index.jsx";
 import Cart from "./pages/Cart.jsx";
 import Register from "./pages/Register.jsx";
 import Login from "./pages/Login.jsx";
