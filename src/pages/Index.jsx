@@ -45,7 +45,7 @@ const Index = () => {
     return (
         <div>
             <Header />
-            <section id="carousel" className="container position-relative px-5">
+            <section id="carousel" className="container position-relative px-5" >
                 <button
                     type="button"
                     onClick={handlePrev}
@@ -62,7 +62,7 @@ const Index = () => {
                         <div className="mx-auto my-auto col-12 col-md-6 ">
                             <h3 className="fs-1">{currentProduct?.name}</h3>
                             <p className="fs-5">{currentProduct?.shortDescription}</p>
-                            <button className="px-4 py-2" style={{ backgroundColor: "#F8B653", borderRadius: "none", border: "none" }}>
+                            <button className="px-4 py-2" style={{ backgroundColor: "#F8B653", borderRadius: "none", border: "none" }} onClick={() => navigate(`/detail/${currentProduct.id}`)}>
                                 Buy now
                             </button>
                         </div>
