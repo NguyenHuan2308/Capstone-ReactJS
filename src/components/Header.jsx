@@ -13,7 +13,7 @@ const Header = () => {
 
     const handleClickCart = () => {
         if (!user) {
-          alert("Vui lòng đăng nhập trước!");
+            alert("Vui lòng đăng nhập trước!");
             navigate("/login");
         } else {
             navigate("/cart");
@@ -36,7 +36,10 @@ const Header = () => {
                 </button>
                 <div className="collapse navbar-collapse" id="navbarContent">
                     <div className="d-flex flex-column flex-lg-row align-items-lg-center ms-auto my-2 my-lg-0">
-                        <button className="btn d-flex justify-content-center align-items-center text-white mx-lg-3 my-1 my-lg-0 hoverColor">
+                        <button
+                            className="btn d-flex justify-content-center align-items-center text-white mx-lg-3 my-1 my-lg-0 hoverColor"
+                            onClick={() => navigate("/search")}
+                        >
                             <FontAwesomeIcon icon={faMagnifyingGlass} className="me-1" />
                             <span>Search</span>
                         </button>
